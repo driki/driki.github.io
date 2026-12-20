@@ -1,44 +1,331 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matt MacDonald</title>
+<meta name="claude:search" content="Draft personal website for a founder and product executive. It covers his current company, a podcast-industry advisory offer with expert networks, a career timeline and an email contact. A dusk Maine coast illustration sets the tone: a steepled meeting house across the harbor, a lighthouse on granite under spruce, a lobster boat and a wharf hung with buoys, in deep teal, white and buoy orange.">
+<meta name="description" content="Matt MacDonald, founder and CEO of Municipal Alpha, former Chief Product Officer at Acast and co-founder of RadioPublic. Available for select podcast-industry advisory work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;125,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:#0d3b44;--deep:#082a31;--buoy:#ff5a1f;--sun:#ffb27a;
+--bg:light-dark(#ffffff,#071f25);--ink:light-dark(#0b2228,#e9f2f1);--soft:light-dark(#4a6268,#a9c0c0);
+--line:light-dark(#d5e1e0,#1b4049);--panel:light-dark(#edf4f3,#0c2c33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:125%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,56px)}
+h2{font-size:clamp(30px,3.6vw,46px);margin-bottom:.5em}
+h3{font-size:20px;font-stretch:112%;font-weight:600}
+a{color:inherit}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+:focus-visible{outline:3px solid var(--buoy);outline-offset:3px}
 
-  <head>
-    <meta charset='utf-8' />
-    <meta http-equiv="X-UA-Compatible" content="chrome=1" />
-    <meta name="description" content="Matt MacDonald : Just a tiny little blog" />
+/* nav */
+header{background:var(--deep);color:#fff;padding:14px max(5vw,16px);position:sticky;top:0;z-index:5}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px}
+header b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:19px;margin-right:auto}
+header nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+header nav a{text-decoration:none;opacity:.85;padding:8px 0}
+header nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var(--buoy);text-underline-offset:6px}
 
-    <link rel="stylesheet" type="text/css" media="screen" href="stylesheets/stylesheet.css">
+/* hero */
+.hero{position:relative;color:#fff;background:#0b2f37;min-height:clamp(600px,86vh,860px);display:flex;align-items:flex-start;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,36,43,.82) 0,rgba(8,36,43,.55) 38%,rgba(8,36,43,0) 62%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:clamp(48px,8vh,110px) max(5vw,16px) 0}
+.hero .copy{max-width:540px}.hero h1{font-size:clamp(32px,3.7vw,50px)}
+.hero .role{font-size:18px;color:#d6e6e4;margin-bottom:22px}
+.hero .role strong{color:#fff}
+.hero p.lede{font-size:19px;color:#e8f0ef}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid #fff}
+.btn.hot{background:var(--buoy);border-color:var(--buoy);color:#1a0800}
+.btn:hover{filter:brightness(1.08)}
+@media(max-width:760px){.hero{min-height:920px}.hero::after{background:linear-gradient(180deg,rgba(8,36,43,.9) 0,rgba(8,36,43,.6) 45%,rgba(8,36,43,0) 62%)}}
 
-    <title>Matt MacDonald</title>
-  </head>
+/* now */
+.now .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px 64px}
+@media(max-width:860px){.now .wrap{grid-template-columns:1fr}}
+.kicker{color:var(--buoy);font-weight:600;margin-bottom:10px}
+.case{background:var(--panel);border-radius:18px;padding:28px}
+.case h3{margin-bottom:14px}
+.chain{list-style:none;margin:18px 0 8px;padding:0;display:grid;gap:10px}
+.chain li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
+.chain li::before{content:"";width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--sea);box-shadow:0 0 0 3px light-dark(#cfe0de,#1b4049)}
+.chain li.win::before{background:var(--buoy)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;margin-top:28px}
+.figs div{border-top:2px solid var(--line);padding-top:10px}
+.figs b{display:block;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(30px,3.4vw,42px);line-height:1}
+.figs span{font-size:15px;color:var(--soft)}
+.figs .hot b{color:var(--buoy)}
 
-  <body>
+/* consulting */
+.consult{background:var(--buoy);color:#1a0800}
+.consult h2,.consult .kicker{color:#1a0800}
+.consult .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:36px}
+@media(max-width:860px){.consult .head{grid-template-columns:1fr}}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.offers article{background:#fff6f0;border-radius:18px;padding:24px}
+.offers h3{margin-bottom:8px}
+.offers p{font-size:16px;margin:0}
+.consult .btn{border-color:#1a0800;color:#1a0800}
+.consult .btn.dark{background:#1a0800;color:#fff}
+.networks{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.networks p{margin:0;max-width:60ch}.networks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.networks li{background:#1a0800;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-family:Archivo,sans-serif;font-stretch:112%}
+.note{font-size:14px;opacity:.8;margin-top:16px}
 
-    <!-- HEADER -->
-    <div id="header_wrap" class="outer">
-        <header class="inner">
-          <h1 id="project_title">Matt MacDonald</h1>
-          <h2 id="project_tagline">Chief Product Officer at Acast | co-founder at RadioPublic | PRX</h2>
+/* timeline */
+.tl{display:grid;gap:6px;margin-top:28px}
+.axis,.row{display:grid;grid-template-columns:minmax(150px,28%) minmax(0,1fr);gap:16px;align-items:center}
+.axis .ticks{position:relative;height:22px;font-size:13px;color:var(--soft)}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.row .who{font-size:15px;line-height:1.3}
+.row .who b{display:block;font-size:16px}
+.row .track{position:relative;height:30px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/6) 100%}
+.row .bar{position:absolute;top:5px;bottom:5px;border-radius:6px;background:var(--sea)}
+:root .row .bar{background:light-dark(var(--sea),#4f9aa3)}
+.row.audio .bar{background:var(--buoy)}
+.row.civic .bar{background:light-dark(#7a9ea3,#8fb7bb)}
+.legendline{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--soft);margin-top:4px}
+.legendline i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:7px;vertical-align:middle}
+@media(max-width:600px){.axis,.row{grid-template-columns:minmax(0,1fr)}.axis .label{display:none}.row{gap:4px;margin-bottom:8px}}
 
-        </header>
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 40px;margin-top:56px}
+.roles h3{margin-bottom:4px}
+.roles .when{font-size:15px;color:var(--soft);margin-bottom:8px}
+.roles p{font-size:16px}
+
+/* contact */
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+@media(max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+.contact p{color:#cfe3e1}.contact .mail a{color:#fff;font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:clamp(20px,2.4vw,28px);text-decoration-color:var(--buoy);text-underline-offset:6px;overflow-wrap:anywhere}
+footer{background:var(--deep);color:#9fbcbc;font-size:14px;padding:0 max(5vw,16px) 28px}
+footer .wrap{border-top:1px solid #1d4a53;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><b>Matt MacDonald</b><nav aria-label="Sections"><a href="#now">Municipal Alpha</a><a href="#consulting">Podcast consulting</a><a href="#record">Track record</a><a href="#contact">Contact</a></nav></div></header>
+
+<section class="hero">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Illustration: dusk on the Maine coast. A white meeting house with a steeple in a village across the harbor, a lighthouse on a granite headland under spruce, a lobster boat on the water, and a wharf hung with lobster buoys. The sun's reflection on the water forms an audio waveform.">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2f37"/><stop offset=".45" stop-color="#2c5560"/><stop offset=".8" stop-color="#c98468"/><stop offset="1" stop-color="#f4c08f"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e6a70"/><stop offset=".25" stop-color="#1c4a52"/><stop offset="1" stop-color="#0a272d"/></linearGradient>
+      <linearGradient id="granite" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f6466"/><stop offset="1" stop-color="#b8a49a"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe6c4" stop-opacity=".9"/><stop offset="1" stop-color="#ffd2a0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="beam" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff3c8" stop-opacity=".35"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1600" height="610" fill="url(#sky)"/>
+    <g id="stars" fill="#fff"></g>
+    <circle cx="1130" cy="600" r="150" fill="url(#glow)"/>
+    <circle cx="1130" cy="598" r="34" fill="#ffe9cc"/>
+    <!-- far islands -->
+    <path d="M140 606c50-14 110-20 170-14 40 4 70-2 110-6 50-4 90 4 120 20z" fill="#9d8e93" opacity=".8"/>
+    <path d="M1290 606c40-12 100-16 160-10 60 6 110 2 150-6v16z" fill="#9d8e93" opacity=".8"/>
+    <g id="farTrees" fill="#8a7f87" opacity=".85"></g>
+    <g transform="translate(120 0)">
+    <!-- village shore -->
+    <path d="M560 612c60-40 160-62 300-62 120 0 210 22 270 62z" fill="#335a5d"/>
+    <g id="villageTrees" fill="#28494d"></g>
+    <!-- houses -->
+    <g>
+      <path d="M640 598v-26l18-16 18 16v26z" fill="#a3382e"/><path d="M640 598v-26l18-16v42z" fill="#7d2a24"/><rect x="662" y="580" width="6" height="7" fill="#ffd59a"/>
+      <path d="M690 598v-30l20-17 20 17v30z" fill="#f2efe8"/><path d="M690 598v-30l20-17v47z" fill="#c8cdcc"/><rect x="714" y="576" width="6" height="8" fill="#ffd59a"/><rect x="700" y="576" width="6" height="8" fill="#5b6f72"/>
+      <path d="M884 598v-24l16-14 16 14v24z" fill="#d7b46a"/><path d="M884 598v-24l16-14v38z" fill="#a98a4e"/><rect x="904" y="580" width="6" height="7" fill="#ffd59a"/>
+      <path d="M922 598v-28l19-16 19 16v28z" fill="#f2efe8"/><path d="M922 598v-28l19-16v44z" fill="#c8cdcc"/><rect x="944" y="578" width="6" height="8" fill="#ffd59a"/>
+    </g>
+    <!-- meeting house: gable end lit from the right, side wall in shade -->
+    <g>
+      <path d="M752 600h34v-62l-34 -6z" fill="#b9c1c1"/>
+      <path d="M786 600h70v-62l-35-30-35 30z" fill="#ffffff"/>
+      <path d="M786 538l35-30v30z" fill="#e3e7e6"/>
+      <path d="M752 532l34 6 35-30-28-3z" fill="#5d6b6d"/>
+      <g stroke="#e3e6e4" stroke-width="1"></g>
+      <rect x="796" y="550" width="9" height="16" fill="#3f5357"/><rect x="837" y="550" width="9" height="16" fill="#ffd59a"/>
+      <rect x="814" y="574" width="14" height="26" fill="#3f5357"/><path d="M810 574l11-8 11 8z" fill="#e3e7e6"/>
+      <rect x="760" y="552" width="7" height="14" fill="#7b8a8c"/><rect x="772" y="552" width="7" height="14" fill="#7b8a8c"/>
+      <!-- tower -->
+      <rect x="810" y="486" width="22" height="26" fill="#ffffff"/><rect x="810" y="486" width="8" height="26" fill="#d3d8d7"/>
+      <rect x="812" y="462" width="18" height="24" fill="#ffffff"/><rect x="812" y="462" width="6" height="24" fill="#d3d8d7"/>
+      <path d="M817 482v-12a4 4 0 0 1 8 0v12z" fill="#3f5357"/>
+      <path d="M809 462h24l-12-58z" fill="#f4f2ec"/><path d="M809 462h12l0-58z" fill="#cfd5d4"/>
+      <path d="M821 404v-10" stroke="#f4f2ec" stroke-width="2"/>
+    </g>
+    </g>
+    <path d="M540 612h620" stroke="#f4c08f" stroke-width="1.2" opacity=".5"/>
+    <!-- headland -->
+    <path d="M1120 900V700c30-70 90-120 160-150 70-30 160-40 240-34 40 3 80 12 80 12v372z" fill="#123b3a"/>
+    <g id="headTrees" fill="#0d2e2e"></g>
+    <!-- granite ledges -->
+    <path d="M1080 900l24-74c40-34 100-56 170-66l70-6 24 14-64 26-44 40-20 66z" fill="#8f7f7c"/>
+    <path d="M1104 826c40-34 100-56 170-66l70-6 24 14-70 8c-70 10-130 30-180 62z" fill="#cdb9ab"/>
+    <path d="M1080 900l24-74 14-6-20 80z" fill="#5d5356"/>
+    <path d="M1236 900l22-56c40-26 110-42 190-46l152-2v104z" fill="#7d6f6d"/>
+    <path d="M1258 844c40-26 110-42 190-46l152-2v14l-150 4c-70 4-140 18-192 40z" fill="#c4b0a3"/>
+    <!-- lighthouse, keeper's house -->
+    <g>
+      <path d="M1376 690h70v-36l-35-26-35 26z" fill="#f2efe8"/><path d="M1376 690v-36l35-26v62z" fill="#c9cecd"/>
+      <path d="M1370 656l41-32 41 32z" fill="#9e3a30"/><path d="M1370 656l41-32v6l-35 28z" fill="#6f2620"/>
+      <rect x="1424" y="664" width="9" height="12" fill="#ffd59a"/>
+      <path d="M1462 690l7-170h30l7 170z" fill="#ffffff"/>
+      <path d="M1462 690l7-170h13l-2 170z" fill="#cfd5d4"/>
+      <rect x="1460" y="514" width="48" height="7" fill="#1d2a2c"/>
+      <rect x="1468" y="490" width="32" height="24" fill="#fff3c8"/>
+      <g stroke="#1d2a2c" stroke-width="2"><path d="M1468 490v24M1484 490v24M1500 490v24"/></g>
+      <path d="M1464 490h40l-20-20z" fill="#1d2a2c"/><path d="M1484 470v-8" stroke="#1d2a2c" stroke-width="2"/>
+      <path d="M1468 492L900 420v130z" fill="url(#beam)"/>
+      <rect x="1478" y="560" width="8" height="12" fill="#3f5357"/><rect x="1476" y="620" width="9" height="13" fill="#3f5357"/>
+    </g>
+    <!-- water -->
+    <path d="M0 612h1160c-20 30-60 70-80 110-20 40-20 120-20 178H0z" fill="url(#water)"/>
+    <g id="wave"></g>
+    <g stroke="#7fa7ab" stroke-width="2" stroke-linecap="round" opacity=".35"><path d="M120 660h60M260 690h90M80 740h70M420 720h80M600 770h60M300 800h110"/></g>
+    <!-- lobster boat -->
+    <g transform="translate(520 712)">
+      <path d="M-10 26h230" stroke="#082228" stroke-width="10" opacity=".35" stroke-linecap="round"/>
+      <path d="M0 0h210c8 0 16-14 20-26l-6 0c-6 10-12 14-20 14H24L0 0z" fill="#ffffff"/>
+      <path d="M2 2l6 20h196c10 0 18-12 22-26-4 10-12 16-20 16H8z" fill="#d6dbda"/>
+      <path d="M8 22h196c8 0 14-4 18-10" fill="none" stroke="#a3382e" stroke-width="5"/>
+      <path d="M120-12h56l6-36h-50z" fill="#f2efe8"/><path d="M120-12h14l4-36h-6z" fill="#c9cecd"/>
+      <path d="M140-40h36l-3 14h-34z" fill="#4c6468"/>
+      <path d="M128-48h58l-2-6h-52z" fill="#1d2a2c"/>
+      <path d="M60-12v-26M60-38l-16 22" stroke="#2c3b3d" stroke-width="3"/>
+      <rect x="40" y="-24" width="26" height="12" fill="#c4a35e"/><path d="M40-18h26M53-24v12" stroke="#8c7440" stroke-width="1.5"/>
+    </g>
+    <!-- wharf -->
+    <g>
+      <g fill="#3a2f2b"><rect x="18" y="790" width="12" height="110"/><rect x="108" y="790" width="12" height="110"/><rect x="198" y="790" width="12" height="110"/><rect x="288" y="790" width="12" height="110"/><rect x="378" y="790" width="12" height="110"/></g>
+      <rect x="0" y="776" width="400" height="18" fill="#5a4a42"/><rect x="0" y="776" width="400" height="4" fill="#8d776a"/>
+      <path d="M30 776v-96h170v96z" fill="#7c3329"/><path d="M30 680l85-44 85 44z" fill="#3b3434"/><path d="M115 636l85 44h-16l-69-36z" fill="#5a5050"/>
+      <g stroke="#6a2b23" stroke-width="1.5" opacity=".7"><path d="M30 700h170M30 720h170M30 740h170M30 760h170"/></g>
+      <rect x="132" y="722" width="40" height="54" fill="#2d2523"/>
+      <g id="buoys"></g>
+      <g>
+        <rect x="222" y="744" width="54" height="32" fill="#d4b15a"/><rect x="282" y="744" width="54" height="32" fill="#3f7a5f"/><rect x="250" y="712" width="54" height="32" fill="#c9a04a"/>
+        <g stroke="#2a2a22" stroke-width="1.2" opacity=".55"><path d="M222 760h54M282 760h54M250 728h54M240 744v32M258 744v32M300 744v32M318 744v32M268 712v32M286 712v32"/></g>
+      </g>
+    </g>
+  </svg>
+  <div class="wrap"><div class="copy">
+    <div class="role"><strong>Founder &amp; CEO, Municipal Alpha.</strong> Formerly Chief Product Officer at Acast and co-founder of RadioPublic. Portland, Maine.</div>
+    <h1>I turn messy, unstructured information into products people can use.</h1>
+    <p class="lede">Today that means reading what 3,000+ cities and towns are about to decide. Before that I spent 20 years in podcasting, building the platforms that podcasters, publishers and advertisers run on.</p>
+    <div class="cta"><a class="btn hot" href="#consulting">Podcast advisory availability</a><a class="btn" href="#now">What I'm building now</a></div>
+  </div></div>
+</section>
+
+<section class="band now" id="now"><div class="wrap">
+  <div>
+    <div class="kicker">Now</div>
+    <h2>Municipal Alpha sees local-government decisions coming before they happen.</h2>
+    <p>Cities and towns decide things, a zoning change, a tower lease, a moratorium, a bond, months before those decisions show up as a permit, an RFP or a rating action. The early signal sits in working-group discussions, draft agenda items and budget lines, spread across thousands of town websites, PDFs and public-records requests.</p>
+    <p>Municipal Alpha collects, classifies and structures hundreds of thousands of those documents and surfaces what matters to the teams that sell to local government, and to investors and operators around towers, energy and renewables, municipal credit and economic development. It works inside the AI tools a revenue team already uses. <a href="https://municipalalpha.com">See municipalalpha.com</a>.</p>
+    <p>It is a problem I first took on in 2012 with NearbyFYI, a machine-learning civic-tech platform that was a Knight News Challenge semi-finalist and about ten years early for the tooling. The tooling has caught up.</p>
+    <div class="figs">
+      <div class="hot"><b>3,000+</b><span>cities and towns covered</span></div>
+      <div><b>17</b><span>signals in one traced deal</span></div>
+      <div><b>23 mo</b><span>head start before the winner was named</span></div>
     </div>
+  </div>
+  <aside class="case">
+    <h3>One example: a tower ground lease in Amherst, New Hampshire</h3>
+    <p>No FCC or FAA filing. The deal was only visible in meeting minutes, traced through 17 signals across 32 months.</p>
+    <ol class="chain">
+      <li>First vendor conversation appears in the minutes</li>
+      <li>Discussion recurs across boards and working sessions</li>
+      <li>Lease terms surface in agenda items</li>
+      <li class="win">Winner named, 23 months after the first signal</li>
+    </ol>
+    <p class="note" style="opacity:1;color:var(--soft)">Stages simplified from the 32-month record.</p>
+  </aside>
+</div></section>
 
-    <!-- MAIN CONTENT -->
-    <div id="main_content_wrap" class="outer">
-      <section id="main_content" class="inner">
-        <p>Matt has over 20 years of experience as a founder and operator, holding product management, engineering and executive leadership roles at various organizations from marketplaces and media, to technical startups, to developing products at a federally funded research and development center. His leadership and technical skills have been applied both at nationally recognized non-profit organizations and publicly traded companies headquartered in the United States and in Europe. Matt also enjoys collaborating across an entire organization, from sales, engineering, design, marketing and customer success, to facilitate buy-in and drive business objectives using scalable methods.</p>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/mattmacdonald2">LinkedIn</a></li>
-        </ul>
-      </section>
-    </div>
+<section class="band consult" id="consulting"><div class="wrap">
+  <div class="head">
+    <div><div class="kicker">Podcast industry advisory</div><h2>20 years in podcasting, from public radio to a public company. Available for select engagements.</h2></div>
+    <p>I have worked in podcasting since 2006 and been on every side of the business: public-radio apps and ad infrastructure at PRX, a creator-first marketplace at RadioPublic, and product for the world's largest independent podcast company at Acast, through its 2021 listing on Nasdaq First North in Stockholm. I take on a small number of advisory engagements alongside Municipal Alpha.</p>
+  </div>
+  <div class="offers">
+    <article><h3>Product strategy and product-led growth</h3><p>Moving a podcast platform from sales-led to self-serve for creators and advertisers, as I did at Acast, where it brought acquisition cost down while revenue and team efficiency grew.</p></article>
+    <article><h3>Ad tech and marketplaces</h3><p>Dynamic ad insertion, targeting and the marketplace mechanics that connect shows to brands, from the PRX infrastructure public-media sales teams used to Acast's global marketplace.</p></article>
+    <article><h3>M&amp;A, diligence and integration</h3><p>I have been the acquired founder and the integrating executive. I can assess a product and team, and plan the first year after close.</p></article>
+    <article><h3>Fractional product leadership</h3><p>Org design, roadmap and operating model for product, engineering and design teams, from a nine-person startup to a 150-plus-person organisation across 13 markets.</p></article>
+  </div>
+  <div class="networks"><p><strong>Expert calls.</strong> Investors and analysts can also reach me for podcast and audio-industry consultations through the expert networks I work with:</p><ul><li>GLG</li><li>Third Bridge</li></ul></div>
+  <div class="cta"><a class="btn dark" href="#contact">Start a conversation</a></div>
+</div></section>
 
-    <!-- FOOTER  -->
-    <div id="footer_wrap" class="outer">
-      <footer class="inner">
-      </footer>
-    </div>
+<section class="band" id="record"><div class="wrap">
+  <div class="kicker">Track record</div>
+  <h2>Almost three decades of turning scattered information into working products.</h2>
+  <div class="legendline"><span><i style="background:var(--buoy)"></i>Audio and podcasting</span><span><i style="background:light-dark(#7a9ea3,#8fb7bb)"></i>Public records and civic data</span><span><i style="background:light-dark(var(--sea),#4f9aa3)"></i>Web and software engineering</span></div>
+  <div class="tl" id="tl"></div>
 
-    
+  <div class="figs" style="margin-top:48px">
+    <div class="hot"><b>20 yrs</b><span>building podcast and audio products, PRX to Acast</span></div>
+    <div><b>$200M</b><span>annual revenue behind the products I ran at Acast</span></div>
+    <div><b>150+</b><span>product, engineering and design team</span></div>
+    <div><b>$20M</b><span>P&amp;L owned</span></div>
+    <div><b>13</b><span>markets</span></div>
+    <div><b>$3.5M</b><span>raised for RadioPublic, through to acquisition</span></div>
+  </div>
 
-  </body>
+  <div class="roles" id="roles"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Let's talk.</h2><p>I work from Portland, Maine, my home state, and I care deeply about this place and its people. If you sell to or invest around cities and towns, or you are building something in podcasting and want an experienced product operator in the room, get in touch. Email is the best way to reach me.</p><p class="mail"><a href="mailto:matt.macdonald@gmail.com">matt.macdonald@gmail.com</a></p></div>
+  <div class="cta" style="margin:0"><a class="btn hot" href="mailto:matt.macdonald@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/mattmacdonald2">LinkedIn</a></div>
+</div></section>
+<footer><div class="wrap"><span>Matt MacDonald · Made in Portland, Maine</span><span>University of Maine</span></div></footer>
+
+<script>
+{
+const start=1997,end=2027,pct=y=>((y-start)/(end-start)*100).toFixed(2);
+const rows=[
+ ["Municipal Alpha","Founder & CEO",2026.45,2027,"civic"],
+ ["Acast","Chief Product Officer · VP Product",2020.85,2025.45,"audio"],
+ ["RadioPublic","Co-founder & CPO",2016,2020.85,"audio"],
+ ["PRX","Chief Product Officer",2006.1,2015.85,"audio"],
+ ["NearbyFYI","Co-founder & lead engineer",2012.25,2014.05,"civic"],
+ ["MITRE","Senior software engineer",2001.7,2006.1,""],
+ ["Agency.com · Infinitemarket","Web applications",1997,2001.7,""]];
+const ticks=[1997,2002,2007,2012,2017,2022,2027];
+document.getElementById('tl').innerHTML=
+ `<div class="axis"><span class="label"></span><div class="ticks">${ticks.map(t=>`<span style="left:${pct(t)}%">${t}</span>`).join('')}</div></div>`+
+ rows.map(([o,r,a,b,k])=>`<div class="row ${k}"><div class="who"><b>${o}</b>${r}</div><div class="track"><div class="bar" style="left:${pct(a)}%;width:${(pct(b)-pct(a)).toFixed(2)}%"></div></div></div>`).join('');
+
+const roles=[
+ ["Municipal Alpha · Founder & CEO","Jun 2026 to now · Portland, Maine","Reads the precursor chain in local government so the people who sell to and invest around towns can act before a decision is on record."],
+ ["Acast · Chief Product Officer","Oct 2021 to Jun 2025 · VP Product from Nov 2020","Every core product behind $200M in annual revenue across 13 markets. Led the shift from sales-led to product-led growth, and the multi-year vision connecting podcasters to brands through targeting, dynamic ad insertion and marketplace features."],
+ ["RadioPublic · Co-founder & CPO","Jan 2016 to Nov 2020 · Boston","Raised $3.5M from investors including The New York Times, Bose, Graham Holdings, Automattic, WGBH and McClatchy. Built the team from zero, found product-market fit through research with thousands of podcasters, and led through the acquisition by Acast."],
+ ["PRX · Chief Product Officer","Feb 2006 to Nov 2015 · Cambridge, MA","Built the apps for This American Life, Radiolab and The Moth, and for WNYC, WGBH and WBUR. Shipped dynamic ad-insertion infrastructure for public media and built PRX Exchange, the open marketplace for audio distribution."],
+ ["NearbyFYI · Co-founder","2012 to 2014 · Watertown, MA","Machine learning and NLP over budgets, reports and minutes from thousands of towns. 2013 Knight Foundation News Challenge semi-finalist. Guest lecturer at the Harvard Kennedy School, 2011 to 2013."],
+ ["Earlier","1997 to 2006","Senior software engineer at MITRE, a federally funded R&D center, building knowledge-management tools. Before that, the first wave of the commercial web at Agency.com and Infinitemarket."]];
+document.getElementById('roles').innerHTML=roles.map(([h,w,p])=>`<div><h3>${h.replace('&','&amp;')}</h3><div class="when">${w}</div><p>${p.replace(/&/g,'&amp;')}</p></div>`).join('');
+
+/* scene details */
+const tree=(x,b,h,w)=>{let p=`M${x} ${b-h}`;const n=5;for(let i=1;i<=n;i++){const y=b-h+h*i/n,r=w*(i/n);p+=`L${(x+r).toFixed(1)} ${y.toFixed(1)}L${(x+r*.4).toFixed(1)} ${(y-h/n*.25).toFixed(1)}`}for(let i=n;i>=1;i--){const y=b-h+h*i/n,r=w*(i/n);p+=`L${(x-r*.4).toFixed(1)} ${(y-h/n*.25).toFixed(1)}L${(x-r).toFixed(1)} ${y.toFixed(1)}`}return `<path d="${p}Z"/>`};
+const rnd=(i)=>Math.abs(Math.sin(i*12.9898)*43758.5453)%1;
+const fill=(id,arr)=>document.getElementById(id).innerHTML=arr.join('');
+fill('farTrees',Array.from({length:22},(_,i)=>{const x=170+i*17+rnd(i)*8;return x<520?tree(x,600,14+rnd(i+3)*10,5):''}));
+fill('villageTrees',Array.from({length:36},(_,i)=>{const x=575+i*16+rnd(i+9)*10;if(x>740&&x<870)return'';return tree(x,604,22+rnd(i+1)*22,8)}));
+fill('headTrees',Array.from({length:30},(_,i)=>{const x=1170+i*15+rnd(i+20)*8;if(x>1360&&x<1520)return'';const base=x<1250?720-(x-1170)*1.6:600-(x-1250)*.12;return tree(x,base+14,50+rnd(i+5)*46,15)}));
+fill('stars',Array.from({length:40},(_,i)=>`<circle cx="${(rnd(i)*1100).toFixed(0)}" cy="${(rnd(i+50)*260).toFixed(0)}" r="${(.8+rnd(i+90)*1.2).toFixed(1)}" opacity="${(.25+rnd(i+7)*.5).toFixed(2)}"/>`));
+fill('buoys',[['#ff5a1f','#fff6f0'],['#f2c230','#1f5d8a'],['#ffffff','#a3382e'],['#1f5d8a','#f2c230'],['#ff5a1f','#1d2a2c'],['#3f7a5f','#ffffff']].map(([a,b],i)=>{const x=48+i*14+(i>2?62:0);return `<path d="M${x} 704v8" stroke="#e8e0d6" stroke-width="1.5"/><rect x="${x-5}" y="712" width="10" height="24" rx="5" fill="${a}"/><rect x="${x-5}" y="721" width="10" height="5" fill="${b}"/>`}));
+/* sun glitter on the water, drawn as an audio waveform */
+let w='';for(let i=0;i<34;i++){const x=1000+i*5.4,e=Math.sin(i/33*Math.PI),h=4+e*48*(.4+.6*Math.abs(Math.sin(i*1.7)*Math.cos(i*.6)));w+=`<rect x="${x.toFixed(1)}" y="616" width="3" height="${h.toFixed(1)}" rx="1.5" fill="#ffd6a8" opacity="${(.35+e*.55).toFixed(2)}"/>`}
+document.getElementById('wave').innerHTML=w;
+}
+</script>
+</body>
 </html>
