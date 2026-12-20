@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matt MacDonald</title>
-<meta name="claude:search" content="Draft personal website for a founder and product executive. It covers his current company, a podcast-industry advisory offer with expert networks, a career timeline and an email contact. A dusk Maine coast illustration sets the tone: a steepled meeting house across the harbor, a lighthouse on granite under spruce, a lobster boat and a wharf hung with buoys, in deep teal, white and buoy orange.">
+<meta name="claude:search" content="Draft personal website for a founder and product executive. It covers his current company, a podcast-industry advisory offer with expert networks, a career timeline with a founder exit highlighted, and an email contact. A dusk Maine coast illustration sets the tone: a steepled meeting house across the harbor, a lighthouse on granite under spruce, a lobster boat and a wharf hung with buoys, in deep teal, white and buoy orange.">
 <meta name="description" content="Matt MacDonald, founder and CEO of Municipal Alpha, former Chief Product Officer at Acast and co-founder of RadioPublic. Available for select podcast-industry advisory work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,26 +81,21 @@ header nav a:hover{opacity:1;text-decoration:underline;text-decoration-color:var
 .networks{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}.networks p{margin:0;max-width:60ch}.networks ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.networks li{background:#1a0800;color:#fff;border-radius:999px;padding:8px 16px;font-weight:600;font-family:Archivo,sans-serif;font-stretch:112%}
 .note{font-size:14px;opacity:.8;margin-top:16px}
 
-/* timeline */
-.tl{display:grid;gap:6px;margin-top:28px}
-.axis,.row{display:grid;grid-template-columns:minmax(150px,28%) minmax(0,1fr);gap:16px;align-items:center}
-.axis .ticks{position:relative;height:22px;font-size:13px;color:var(--soft)}
-.axis .ticks span{position:absolute;transform:translateX(-50%)}
-.row .who{font-size:15px;line-height:1.3}
-.row .who b{display:block;font-size:16px}
-.row .track{position:relative;height:30px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/6) 100%}
-.row .bar{position:absolute;top:5px;bottom:5px;border-radius:6px;background:var(--sea)}
-:root .row .bar{background:light-dark(var(--sea),#4f9aa3)}
-.row.audio .bar{background:var(--buoy)}
-.row.civic .bar{background:light-dark(#7a9ea3,#8fb7bb)}
-.legendline{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--soft);margin-top:4px}
-.legendline i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:7px;vertical-align:middle}
-@media(max-width:600px){.axis,.row{grid-template-columns:minmax(0,1fr)}.axis .label{display:none}.row{gap:4px;margin-bottom:8px}}
-
-.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px 40px;margin-top:56px}
-.roles h3{margin-bottom:4px}
-.roles .when{font-size:15px;color:var(--soft);margin-bottom:8px}
-.roles p{font-size:16px}
+/* track record */
+.exit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 28px;align-items:center;background:var(--sea);color:#fff;border-radius:20px;padding:clamp(22px,3vw,36px);margin:28px 0 8px}
+.exit b{font-family:Archivo,sans-serif;font-stretch:125%;font-weight:800;font-size:clamp(34px,4.4vw,56px);line-height:1;color:var(--buoy)}
+.exit p{margin:0;font-size:18px;color:#e3efee}.exit strong{color:#fff}
+@media(max-width:600px){.exit{grid-template-columns:1fr}}
+.stops{list-style:none;margin:40px 0 0;padding:0}
+.stops li{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:4px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.stops .yr{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:600;font-size:17px;color:var(--soft);padding-top:3px}
+.stops h3{font-size:22px;margin-bottom:2px}
+.stops .role{font-weight:600;margin-bottom:6px}
+.stops p{font-size:16px;margin:0}
+.stops .tag{display:inline-block;margin-top:10px;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600;background:light-dark(#e3eeed,#123b42);color:var(--ink)}
+.stops .tag.hot{background:var(--buoy);color:#1a0800}
+.stops li.pod h3::after{content:"Podcasting";margin-left:10px;vertical-align:middle;font:600 13px "Public Sans",sans-serif;color:var(--buoy);border:1.5px solid var(--buoy);border-radius:999px;padding:2px 9px}
+@media(max-width:600px){.stops li{grid-template-columns:1fr}}
 
 /* contact */
 .contact{background:var(--deep);color:#fff}
@@ -216,7 +211,7 @@ footer .wrap{border-top:1px solid #1d4a53;padding-top:18px;display:flex;flex-wra
     </g>
   </svg>
   <div class="wrap"><div class="copy">
-    <div class="role"><strong>Founder &amp; CEO, Municipal Alpha.</strong> Formerly Chief Product Officer at Acast and co-founder of RadioPublic. Portland, Maine.</div>
+    <div class="role"><strong>Founder &amp; CEO, Municipal Alpha.</strong> Formerly Chief Product Officer at Acast, and co-founder of RadioPublic through its acquisition by Acast. Portland, Maine.</div>
     <h1>I turn messy, unstructured information into products people can use.</h1>
     <p class="lede">Today that means reading what 3,000+ cities and towns are about to decide. Before that I spent 20 years in podcasting, building the platforms that podcasters, publishers and advertisers run on.</p>
     <div class="cta"><a class="btn hot" href="#consulting">Podcast advisory availability</a><a class="btn" href="#now">What I'm building now</a></div>
@@ -267,19 +262,14 @@ footer .wrap{border-top:1px solid #1d4a53;padding-top:18px;display:flex;flex-wra
 <section class="band" id="record"><div class="wrap">
   <div class="kicker">Track record</div>
   <h2>Almost three decades of turning scattered information into working products.</h2>
-  <div class="legendline"><span><i style="background:var(--buoy)"></i>Audio and podcasting</span><span><i style="background:light-dark(#7a9ea3,#8fb7bb)"></i>Public records and civic data</span><span><i style="background:light-dark(var(--sea),#4f9aa3)"></i>Web and software engineering</span></div>
-  <div class="tl" id="tl"></div>
-
-  <div class="figs" style="margin-top:48px">
+  <div class="exit"><b>Founder exit</b><p><strong>RadioPublic was acquired by Acast in 2020.</strong> I co-founded it, raised $3.5M, built the team from zero and took it through to acquisition, then led product at the acquirer.</p></div>
+  <div class="figs">
     <div class="hot"><b>20 yrs</b><span>building podcast and audio products, PRX to Acast</span></div>
     <div><b>$200M</b><span>annual revenue behind the products I ran at Acast</span></div>
     <div><b>150+</b><span>product, engineering and design team</span></div>
-    <div><b>$20M</b><span>P&amp;L owned</span></div>
-    <div><b>13</b><span>markets</span></div>
-    <div><b>$3.5M</b><span>raised for RadioPublic, through to acquisition</span></div>
+    <div><b>$20M</b><span>P&amp;L owned, across 13 markets</span></div>
   </div>
-
-  <div class="roles" id="roles"></div>
+  <ol class="stops" id="stops"></ol>
 </div></section>
 
 <section class="band contact" id="contact"><div class="wrap">
@@ -290,28 +280,15 @@ footer .wrap{border-top:1px solid #1d4a53;padding-top:18px;display:flex;flex-wra
 
 <script>
 {
-const start=1997,end=2027,pct=y=>((y-start)/(end-start)*100).toFixed(2);
-const rows=[
- ["Municipal Alpha","Founder & CEO",2026.45,2027,"civic"],
- ["Acast","Chief Product Officer · VP Product",2020.85,2025.45,"audio"],
- ["RadioPublic","Co-founder & CPO",2016,2020.85,"audio"],
- ["PRX","Chief Product Officer",2006.1,2015.85,"audio"],
- ["NearbyFYI","Co-founder & lead engineer",2012.25,2014.05,"civic"],
- ["MITRE","Senior software engineer",2001.7,2006.1,""],
- ["Agency.com · Infinitemarket","Web applications",1997,2001.7,""]];
-const ticks=[1997,2002,2007,2012,2017,2022,2027];
-document.getElementById('tl').innerHTML=
- `<div class="axis"><span class="label"></span><div class="ticks">${ticks.map(t=>`<span style="left:${pct(t)}%">${t}</span>`).join('')}</div></div>`+
- rows.map(([o,r,a,b,k])=>`<div class="row ${k}"><div class="who"><b>${o}</b>${r}</div><div class="track"><div class="bar" style="left:${pct(a)}%;width:${(pct(b)-pct(a)).toFixed(2)}%"></div></div></div>`).join('');
-
-const roles=[
- ["Municipal Alpha · Founder & CEO","Jun 2026 to now · Portland, Maine","Reads the precursor chain in local government so the people who sell to and invest around towns can act before a decision is on record."],
- ["Acast · Chief Product Officer","Oct 2021 to Jun 2025 · VP Product from Nov 2020","Every core product behind $200M in annual revenue across 13 markets. Led the shift from sales-led to product-led growth, and the multi-year vision connecting podcasters to brands through targeting, dynamic ad insertion and marketplace features."],
- ["RadioPublic · Co-founder & CPO","Jan 2016 to Nov 2020 · Boston","Raised $3.5M from investors including The New York Times, Bose, Graham Holdings, Automattic, WGBH and McClatchy. Built the team from zero, found product-market fit through research with thousands of podcasters, and led through the acquisition by Acast."],
- ["PRX · Chief Product Officer","Feb 2006 to Nov 2015 · Cambridge, MA","Built the apps for This American Life, Radiolab and The Moth, and for WNYC, WGBH and WBUR. Shipped dynamic ad-insertion infrastructure for public media and built PRX Exchange, the open marketplace for audio distribution."],
- ["NearbyFYI · Co-founder","2012 to 2014 · Watertown, MA","Machine learning and NLP over budgets, reports and minutes from thousands of towns. 2013 Knight Foundation News Challenge semi-finalist. Guest lecturer at the Harvard Kennedy School, 2011 to 2013."],
- ["Earlier","1997 to 2006","Senior software engineer at MITRE, a federally funded R&D center, building knowledge-management tools. Before that, the first wave of the commercial web at Agency.com and Infinitemarket."]];
-document.getElementById('roles').innerHTML=roles.map(([h,w,p])=>`<div><h3>${h.replace('&','&amp;')}</h3><div class="when">${w}</div><p>${p.replace(/&/g,'&amp;')}</p></div>`).join('');
+const esc=t=>t.replace(/&/g,'&amp;');
+const stops=[
+ ["2026 to now","Municipal Alpha","Founder & CEO","Reads the precursor chain in local government, across 3,000+ town and city halls, so the people who sell to and invest around towns can act before a decision is on record.","",""],
+ ["2020 to 2025","Acast","Chief Product Officer, VP Product before that","Every core product behind $200M in annual revenue across 13 markets, with a 150-plus-person product, engineering and design team. Led the shift from sales-led to product-led growth, and the vision connecting podcasters to brands through targeting, dynamic ad insertion and marketplace features.","Nasdaq First North listing, 2021","pod"],
+ ["2016 to 2020","RadioPublic","Co-founder & CPO","Raised $3.5M from investors including The New York Times, Bose, Graham Holdings, Automattic, WGBH and McClatchy. Built the team from zero and found product-market fit through research with thousands of podcasters.","Exit: acquired by Acast","pod hot"],
+ ["2006 to 2015","PRX","Chief Product Officer","Built the apps for This American Life, Radiolab and The Moth, and for WNYC, WGBH and WBUR. Shipped dynamic ad-insertion infrastructure for public media and built PRX Exchange, the open marketplace for audio distribution.","","pod"],
+ ["2012 to 2014","NearbyFYI","Co-founder & lead engineer","Machine learning and NLP over budgets, reports and minutes from thousands of towns. Guest lecturer at the Harvard Kennedy School, 2011 to 2013.","Knight News Challenge semi-finalist, 2013",""],
+ ["1997 to 2006","MITRE, Infinitemarket, Agency.com","Software engineer","Knowledge-management tools at MITRE, a federally funded R&D center, and before that the first wave of the commercial web.","",""]];
+document.getElementById('stops').innerHTML=stops.map(([y,o,r,p,t,k])=>`<li class="${k.includes('pod')?'pod':''}"><div class="yr">${y}</div><div><h3>${esc(o)}</h3><div class="role">${esc(r)}</div><p>${esc(p)}</p>${t?`<span class="tag ${k.includes('hot')?'hot':''}">${esc(t)}</span>`:''}</div></li>`).join('');
 
 /* scene details */
 const tree=(x,b,h,w)=>{let p=`M${x} ${b-h}`;const n=5;for(let i=1;i<=n;i++){const y=b-h+h*i/n,r=w*(i/n);p+=`L${(x+r).toFixed(1)} ${y.toFixed(1)}L${(x+r*.4).toFixed(1)} ${(y-h/n*.25).toFixed(1)}`}for(let i=n;i>=1;i--){const y=b-h+h*i/n,r=w*(i/n);p+=`L${(x-r*.4).toFixed(1)} ${(y-h/n*.25).toFixed(1)}L${(x-r).toFixed(1)} ${y.toFixed(1)}`}return `<path d="${p}Z"/>`};
